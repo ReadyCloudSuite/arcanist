@@ -217,7 +217,7 @@ EOTEXT
       $children = $this->inspectHardpoints($ref_map);
 
       foreach ($children as $child) {
-        $hash = spl_object_hash($child);
+        $hash = spl_object_id($child);
 
         if (isset($seen[$hash])) {
           continue;

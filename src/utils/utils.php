@@ -34,6 +34,12 @@ function id($x) {
  *                  $default is returned without raising a warning.
  */
 function idx(array $array, $key, $default = null) {
+  // PHP 8.5+ deprecates using "null" as an array offset; it has always been
+  // equivalent to the empty string.
+  if ($key === null) {
+    $key = '';
+  }
+
   // isset() is a micro-optimization - it is fast but fails for null values.
   if (isset($array[$key])) {
     return $array[$key];
@@ -141,7 +147,7 @@ function mpull(array $list, $method, $key_method = null) {
   $result = array();
   foreach ($list as $key => $object) {
     if ($key_method !== null) {
-      $key = $object->$key_method();
+      $key = $object->$key_method() ?? '';
     }
     if ($method !== null) {
       $value = $object->$method();
@@ -215,7 +221,7 @@ function ppull(array $list, $property, $key_property = null) {
   $result = array();
   foreach ($list as $key => $object) {
     if ($key_property !== null) {
-      $key = $object->$key_property;
+      $key = $object->$key_property ?? '';
     }
     if ($property !== null) {
       $value = $object->$property;
@@ -263,7 +269,7 @@ function ipull(array $list, $index, $key_index = null) {
   $result = array();
   foreach ($list as $key => $array) {
     if ($key_index !== null) {
-      $key = $array[$key_index];
+      $key = $array[$key_index] ?? '';
     }
     if ($index !== null) {
       $value = $array[$index];
